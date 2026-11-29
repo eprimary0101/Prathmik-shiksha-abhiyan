@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The Next.js server uses Firebase Admin SDK after verifying an HttpOnly session cookie.
+    // Direct browser reads/writes are disabled by default; do not loosen without a reviewed policy.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
