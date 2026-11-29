@@ -17,6 +17,10 @@ export async function POST(request: NextRequest) {
 
     const auth = getAdminAuth();
     const decoded = await auth.verifyIdToken(body.idToken, true);
+    const authTime = Number(decoded.auth_time || 0);
+    if (!authTime || Date.now() / 1000 - authTime > 5 * 60) {
+      return NextResponse.json({ error: "For security, please sign in again before creating a staff session." }, { status: 401 });
+    }
     const staffSnap = await getAdminDb().collection("staff").doc(decoded.uid).get();
     const staff = staffSnap.data();
     if (!staffSnap.exists || staff?.is_active !== true ||
