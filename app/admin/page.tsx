@@ -14,7 +14,8 @@ export default async function DashboardPage(){
   income=ds.docs.filter(x=>(x.data().currency||"INR")==="INR").reduce((s,x)=>s+Number(x.data().amount||0),0);
   spent=es.docs.reduce((s,x)=>s+Number(x.data().amount||0),0);
  }
- const moduleLinks:[string,string][]=[["Students","students"],["Volunteers","volunteers"],["Donors","donors"],["Donations","donations"],["Programs","programs"],["Expenses","expenses"]].filter(([,table])=>tables.includes(table));
+ const moduleOptions:[string,string][]=[["Students","students"],["Volunteers","volunteers"],["Donors","donors"],["Donations","donations"],["Programs","programs"],["Expenses","expenses"]];
+ const moduleLinks=moduleOptions.filter(([,table])=>tables.includes(table));
  const money=role==="admin"||role==="finance";
  return <main className="admin-content"><div className="page-title"><div><span className="eyebrow">ORGANISATION OVERVIEW</span><h1>Welcome{profile.full_name?", "+profile.full_name.split(" ")[0]:""}.</h1><p>Your role: {role}. Here is a snapshot of the records available to you.</p></div><Link className="btn btn-small" href={"/admin/"+(moduleLinks[0]?.[1]||"")}>Manage records →</Link></div>
  <section className="stat-grid">{moduleLinks.slice(0,4).map(([label,table])=><Link href={"/admin/"+table} className="stat-card" key={table}><small>{label}</small><strong>{countFor(table).toLocaleString("en-IN")}</strong><small>Records</small></Link>)}</section>
