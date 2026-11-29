@@ -28,9 +28,15 @@ export async function getCurrentStaff() {
   }
 }
 
+export function isFirebaseAdminConfigured() {
+  return Boolean(process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
+    (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY &&
+     (process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID)));
+}
+
 export async function requireAdmin() {
-  let staff;
-  try { staff = await getCurrentStaff(); } catch { redirect("/setup"); }
+  if (!isFirebaseAdminConfigured()) redirect("/setup");
+  const staff = await getCurrentStaff();
   if (!staff) redirect("/login");
   return staff;
 }
