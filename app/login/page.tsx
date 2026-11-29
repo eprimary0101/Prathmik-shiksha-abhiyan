@@ -1,3 +1,12 @@
 import Link from "next/link";
-import {signIn} from "./actions";
-export default async function LoginPage({searchParams}:{searchParams:Promise<{error?:string}>}){const {error}=await searchParams;return <main className="auth-shell"><section className="auth-card"><Link className="brand" href="/"><span className="brand-mark">📚</span><span><span className="brand-name">प्राथमिक शिक्षा अभियान</span><span className="brand-sub">PRATHMIK SHIKSHA ABHIYAN</span></span></Link><h1>Welcome back</h1><p>Sign in to the secure NGO management dashboard.</p>{error&&<div className="error" role="alert">{error}</div>}<form action={signIn}><div className="field"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="username" required placeholder="admin@example.org"/></div><div className="field"><label htmlFor="password">Password</label><input id="password" name="password" type="password" autoComplete="current-password" required placeholder="Your password"/></div><button className="btn" style={{width:"100%",marginTop:8}} type="submit">Sign in securely →</button></form><p className="form-note">Access is limited to authorised team members. <Link href="/">Return to website</Link>.</p></section></main>;}
+import { LoginForm } from "./login-form";
+
+export default function LoginPage() {
+  return <main className="auth-shell"><section className="auth-card">
+    <Link className="brand" href="/"><span className="brand-mark">📚</span><span><span className="brand-name">प्राथमिक शिक्षा अभियान</span><span className="brand-sub">PRATHMIK SHIKSHA ABHIYAN</span></span></Link>
+    <h1>Welcome back</h1>
+    <p>Sign in to the secure NGO management dashboard.</p>
+    <LoginForm />
+    <p className="form-note">Access is limited to authorised staff. Ask your administrator if you need an account. <Link href="/">Return to website</Link>.</p>
+  </section></main>;
+}
