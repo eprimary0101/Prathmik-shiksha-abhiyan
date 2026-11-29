@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Uploads should be implemented through authenticated server routes or a reviewed per-role rule.
+    // No public client uploads are enabled by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
